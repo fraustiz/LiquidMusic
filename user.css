@@ -1048,6 +1048,13 @@ html[data-cinema-npv-postEnter] .Root__top-container > :has(> .main-actionBar-Ac
 .Root__nav-bar [role="row"][aria-selected="true"] [role="group"] {
 	background: color-mix(in srgb, var(--lm-accent) 16%, transparent) !important;
 }
+/* Expanded library: Spotify stretches it over the page's column and leaves the page underneath, hidden by its
+   opaque panel. Through the theme's glass (and the clear panels, with no blur at all) the page showed through the
+   library, its rows and covers mixed with the library's. The page steps out while the library covers it: Spotify
+   flags these states on <html> as the library spans the column (from duringEnter until preExit) */
+html:is([data-cinema-library-duringEnter], [data-cinema-library-postEnter], [data-cinema-library-preExit]) .Root__main-view {
+	visibility: hidden;
+}
 
 /* Tabs (e.g. Queue / Recently played): capsules — rounded hover, the selected one filled instead of underlined */
 [role="tablist"] [class*="-tab-item"] {
